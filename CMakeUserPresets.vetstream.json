@@ -1,0 +1,29 @@
+{
+  "version": 8,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "vetstream-x64",
+      "displayName": "VetStream Windows x64 (VS2022, stripped)",
+      "inherits": "windows-x64",
+      "generator": "Visual Studio 17 2022",
+      "binaryDir": "${sourceDir}/build_vetstream",
+      "cacheVariables": {
+        "ENABLE_BROWSER": false,
+        "ENABLE_VLC": false,
+        "ENABLE_AJA": false,
+        "ENABLE_DECKLINK": false,
+        "ENABLE_VIRTUALCAM": false,
+        "ENABLE_NVAFX": false,
+        "ENABLE_NVVFX": false,
+        "ENABLE_VST": false,
+        "ENABLE_WEBRTC": false,
+        "ENABLE_NEW_MPEGTS_OUTPUT": true
+      }
+    }
+  ]
+}

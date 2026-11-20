@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VetStream</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>VetStream</h1>
+  <p class="muted">Guided streaming on a stripped OBS engine. Set up once, then Go Live.</p>
+
+  <section>
+    <h2>1. Streaming engine</h2>
+    <p id="obs-status" class="muted">Looking for OBS…</p>
+    <label>OBS executable (obs64.exe, blank = auto-detect)
+      <input type="text" id="obs_path" size="52">
+    </label>
+  </section>
+
+  <section>
+    <h2>2. Video</h2>
+    <label>Resolution
+      <select id="resolution">
+        <option value="1920x1080">1920 × 1080</option>
+        <option value="1280x720">1280 × 720</option>
+      </select>
+    </label>
+    <label>FPS <input type="number" id="fps" min="15" max="240" step="15"></label>
+    <label>Bitrate (kbps) <input type="number" id="bitrate_kbps" min="1000" max="20000" step="500"></label>
+    <label>Encoder
+      <select id="encoder">
+        <option value="auto">Auto (NVENC, then QSV, then x264)</option>
+        <option value="nvenc">NVIDIA NVENC</option>
+        <option value="qsv">Intel Quick Sync</option>
+        <option value="x264">x264 (CPU)</option>
+      </select>
+    </label>
+    <p class="muted">Microphone and camera devices are picked in OBS on first
+    launch — the templates include them, ready to select.</p>
+  </section>
+
+  <section>
+    <h2>3. Scene templates</h2>
+    <p class="muted">Generated scenes: Starting Soon, Game + Webcam, Just Chatting, Be Right Back, Ending.</p>
+    <label>Starting text <input type="text" id="starting_text" size="32"></label>
+    <label>BRB text <input type="text" id="brb_text" size="32"></label>
+    <label>Ending text <input type="text" id="ending_text" size="32"></label>
+  </section>
+
+  <section>
+    <h2>4. Destinations</h2>
+    <p class="muted">Stream keys are encrypted on this PC (Windows DPAPI) and never shown again.
+    v1 streams to the first enabled destination; multistream follows in v1.x.</p>
+    <div id="destinations"></div>
+  </section>
+
+  <section>
+    <h2>5. Go Live</h2>
+    <p id="ws-status" class="muted">OBS status: unknown</p>
+    <button id="save" type="button">Save settings</button>
+    <button id="generate" type="button">Generate OBS setup</button>
+    <button id="launch" type="button">Open VetStream (OBS)</button>
+    <button id="golive" type="button" class="golive">Go Live</button>
+    <p id="stream-status" class="muted">Stream: unknown (start OBS, then Refresh)</p>
+    <button id="ws-refresh" type="button">Refresh stream status</button>
+    <button id="ws-start" type="button">Start stream (running OBS)</button>
+    <button id="ws-stop" type="button">Stop stream</button>
+    <label>Scene
+      <select id="scene">
+        <option>Starting Soon</option>
+        <option>Game + Webcam</option>
+        <option>Just Chatting</option>
+        <option>Be Right Back</option>
+        <option>Ending</option>
+      </select>
+      <button id="ws-scene" type="button">Switch scene</button>
+    </label>
+    <p id="status" role="status"></p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
